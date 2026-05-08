@@ -29,12 +29,14 @@ def other_user(db):
 
 
 @pytest.fixture
-def auth_client(api_client, user):
-    api_client.force_authenticate(user=user)
-    return api_client
+def auth_client(user):
+    client = APIClient()
+    client.force_authenticate(user=user)
+    return client
 
 
 @pytest.fixture
-def other_auth_client(api_client, other_user):
-    api_client.force_authenticate(user=other_user)
-    return api_client
+def other_auth_client(other_user):
+    client = APIClient()
+    client.force_authenticate(user=other_user)
+    return client
